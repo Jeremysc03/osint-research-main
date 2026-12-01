@@ -760,7 +760,7 @@ class QueryApprovalAndCancellationTests(TestCase):
             def __init__(self, **kwargs):
                 self.messages = FakeMessages()
 
-        with patch("researcher.views.get_provider", lambda: AnthropicProvider(client=FakeAnthropic())):
+        with patch("anthropic.Anthropic", FakeAnthropic):
             response = self.client.post(
                 reverse("parse_query"),
                 data=json.dumps({"query": "Which of these hosts are the most sensitive?"}),
